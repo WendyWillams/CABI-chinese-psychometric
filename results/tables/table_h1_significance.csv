@@ -1,0 +1,4 @@
+﻿metric,hypothesis,H_statistic,df,p_value,n,k,epsilon_squared,effect_size
+char_count,H1a,84.30442,7,0.0,260,8,0.30676,large
+pct_not_in_hsk,H1a,33.82175,7,2e-05,260,8,0.10644,medium
+readability_composite,H1b,16.72276,7,0.01927,260,8,0.03858,small
