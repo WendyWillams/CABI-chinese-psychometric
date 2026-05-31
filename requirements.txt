@@ -1,0 +1,25 @@
+# Core data / numerics
+pandas>=2.0
+numpy>=1.24
+scipy>=1.10
+
+# NLP / readability
+jieba>=0.42.1
+
+# Embeddings (Phase 4) — sentence-transformers pulls torch + transformers
+sentence-transformers>=2.2
+
+# Dimensionality reduction & clustering (Phase 5)
+umap-learn>=0.5.4
+scikit-learn>=1.3
+
+# LLM abstraction scoring (Phase 6/9) — OpenAI-compatible client used for
+# DeepSeek and Qwen via their compatible endpoints. Keys read from env vars.
+openai>=1.0
+
+# Plotting
+matplotlib>=3.7
+seaborn>=0.12
+
+# Excel reading (only needed if you regenerate features from raw, non-public data)
+openpyxl>=3.1

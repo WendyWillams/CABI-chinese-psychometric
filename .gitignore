@@ -1,0 +1,46 @@
+# ───────────────────────────────────────────────────────────────
+# COPYRIGHT / SECRET SAFETY NET
+# These patterns must never be committed. The repo is built by a
+# de-identification script; this is the second line of defense.
+# ───────────────────────────────────────────────────────────────
+
+# Raw instruments (copyrighted scale text — NEVER commit)
+*.xlsx
+*.xls
+*.doc
+*.docx
+**/CABI_scale_database*
+**/meld_raw/
+
+# Intermediate data that contains item text
+*.parquet
+**/processed/
+**/items_master*
+**/*text_cn*
+
+# API keys / secrets / caches
+.env
+*.key
+*_api_key*
+*apikey*
+**/secrets*
+*_cache.json
+**/qwen_raw_cache*
+**/gpt_raw_cache*
+**/deepseek_*cache*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
