@@ -4,8 +4,9 @@ Regenerate submission Figure 3 (UMAP projection) with a readability fix.
 R1 flagged figures where legend/labels occlude data. The submitted Figure 3
 drew the 8-entry scale legend INSIDE the upper-left of the axes, covering a
 dense region of the 260-item projection. This script redraws Figure 3 with the
-scale legend moved outside the plot (right margin) and the construct legend
-made more transparent.
+scale legend moved outside the plot (right margin) and all points using a
+uniform marker (colour = instrument only), so the legend symbols match the
+points exactly.
 
 It reads the COMMITTED umap_x / umap_y coordinates from
 table4_cluster_assignments.csv, so the projection and the 16-cluster /
@@ -41,9 +42,6 @@ SCALE_COLORS = {
     "GAD-7": "#E41A1C", "PHQ-9": "#377EB8", "ASRS": "#4DAF4A", "PSQI": "#984EA3",
     "SNAP-IV": "#FF7F00", "DASS-42": "#A65628", "WFIRS-P": "#F781BF", "SCL-90": "#666666",
 }
-# table4_cluster_assignments.csv stores construct_cat in English-only labels;
-# build the marker map from the data at runtime so it always matches.
-CONSTRUCT_MARKERS = ["o", "^", "s", "D", "v", "P", "X"]
 
 
 def main():
@@ -58,21 +56,17 @@ def main():
 
     # construct categories as stored in the committed table (English labels)
     constructs = sorted(df["construct_cat"].unique())
-    construct_map = {c: CONSTRUCT_MARKERS[i % len(CONSTRUCT_MARKERS)]
-                     for i, c in enumerate(constructs)}
     print(f"Construct categories in data: {constructs}")
 
     fig, ax = plt.subplots(figsize=(13, 10))
     for scale in SCALE_ORDER:
-        for construct in constructs:
-            mask = (df["scale"] == scale) & (df["construct_cat"] == construct)
-            if mask.sum() == 0:
-                continue
-            ax.scatter(
-                df.loc[mask, "umap_x"], df.loc[mask, "umap_y"],
-                c=SCALE_COLORS[scale], marker=construct_map[construct],
-                s=70, alpha=0.75, edgecolors="white", linewidths=0.5,
-            )
+        mask = df["scale"] == scale
+        ax.scatter(
+            df.loc[mask, "umap_x"], df.loc[mask, "umap_y"],
+            c=SCALE_COLORS[scale], marker="o",
+            s=70, alpha=0.75, edgecolors="white", linewidths=0.5,
+            label=scale,
+        )
 
     ax.set_xlabel("UMAP Dimension 1", fontsize=12)
     ax.set_ylabel("UMAP Dimension 2", fontsize=12)
@@ -86,18 +80,11 @@ def main():
         Line2D([0], [0], marker="o", color="w", markerfacecolor=SCALE_COLORS[s],
                markersize=10, label=s) for s in SCALE_ORDER
     ]
-    construct_handles = [
-        Line2D([0], [0], marker=construct_map[c], color="w", markerfacecolor="#444444",
-               markersize=10, label=c) for c in constructs
-    ]
 
-    # scale legend OUTSIDE the axes (was upper-left, inside, occluding points)
-    leg1 = ax.legend(handles=scale_handles, title="Scale (color)",
-                     loc="upper left", bbox_to_anchor=(1.02, 1.0), fontsize=9,
-                     title_fontsize=10, framealpha=0.9)
-    ax.add_artist(leg1)
-    ax.legend(handles=construct_handles, title="Construct (shape)",
-              loc="lower right", fontsize=9, title_fontsize=10, framealpha=0.7)
+    # single scale legend OUTSIDE the axes (was upper-left, inside, occluding points)
+    ax.legend(handles=scale_handles, title="Instrument",
+              loc="upper left", bbox_to_anchor=(1.02, 1.0), fontsize=9,
+              title_fontsize=10, framealpha=0.9)
 
     plt.tight_layout()
     FIGS.mkdir(parents=True, exist_ok=True)
