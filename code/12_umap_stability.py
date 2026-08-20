@@ -1,11 +1,11 @@
 """
 Phase 12: UMAP / HDBSCAN stability analysis (R4 point 7).
 
-The manuscript's cross-scale-redundancy claim ("12 of 16 UMAP clusters span
+The manuscript's cross-scale-redundancy claim ("15 of 16 UMAP clusters span
 two or more instruments") must not depend on a single UMAP projection. This
 script repeats the pipeline under four UMAP random seeds (42, 7, 123, 2024)
 with the manuscript's parameters (n_neighbors=15, min_dist=0.1,
-metric="cosine", HDBSCAN min_cluster_size=5), and adds a control that clusters
+metric="cosine", HDBSCAN min_cluster_size=6), and adds a control that clusters
 the raw 384-d embeddings with HDBSCAN (cosine) without any UMAP projection.
 
 For each setting it reports: number of clusters, cross-scale cluster
@@ -36,7 +36,8 @@ OUT = PROJECT_ROOT / "results" / "tables" / "table_umap_stability.csv"
 
 SEEDS = [42, 7, 123, 2024]
 UMAP_PARAMS = dict(n_neighbors=15, min_dist=0.1, metric="cosine")
-HDB_PARAMS = dict(min_cluster_size=5, min_samples=3)
+# min_cluster_size=6 to match code/05_umap_cluster.py and the corrected Sec 2.6
+HDB_PARAMS = dict(min_cluster_size=6, min_samples=3)
 
 
 def run_setting(emb, seed, use_umap=True):

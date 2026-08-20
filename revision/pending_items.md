@@ -34,19 +34,15 @@ Table 5") but not Frontiers page/line numbers. Before submission, replace the
 section references with the page/line numbers of the compiled submission
 document.
 
-## 4. UMAP/HDBSCAN parameter declaration — reconcile script 12
+## 4. UMAP/HDBSCAN parameter declaration — reconciled ✅
 
-- The analysis code `code/05_umap_cluster.py` uses `HDBSCAN(min_cluster_size=6)`.
-- The manuscript §2.6 has been corrected to "minimum cluster size 6" (matches
-  the code).
-- The stability analysis `code/12_umap_stability.py` and Supplementary S3 use
-  `min_cluster_size=5` (the value stated in the reviewer's R4 #7 request and
-  the original manuscript text).
-- **Action:** decide the canonical parameter. If 6 is canonical, re-run
-  `code/12_umap_stability.py` with `min_cluster_size=6` and update S3 and
-  `results/tables/table_umap_stability.csv` accordingly. If 5 is canonical,
-  update `code/05_umap_cluster.py` to 5 (which changes the committed
-  `table4_cluster_assignments.csv` and the "16 clusters" claim — see item 6).
+- `code/05_umap_cluster.py` uses `HDBSCAN(min_cluster_size=6)`.
+- Manuscript §2.6 corrected to "minimum cluster size 6" (matches the code).
+- `code/12_umap_stability.py` re-run with `min_cluster_size=6` (was 5). Results:
+  clusters 2–16 across seeds, pairwise ARI 0.033–1.000, min ARI 0.033 — the
+  qualitative "unstable" conclusion is unchanged. The seed-42 run reproduces
+  16 clusters / 15 cross-scale, matching the main-text claim.
+- Supplementary S3 and §4.7 updated with the new numbers.
 
 ## 5. DASS-42 citation — verify Chan et al. (2012) covers DASS-42
 
@@ -64,17 +60,18 @@ source. Verify before final submission. (Noted in `response_letter.md`.)
   two or more instruments, including 12 clusters spanning three or more"
   (Abstract, §3.5, §3.6, §4.1, §4.3), with a seed-42/indicative qualifier and a
   stability caveat (§4.7, Supplementary S3).
-- Because the projection is unstable (ARI 0.007–0.534 across seeds), the exact
-  numbers may change if `code/12_umap_stability.py` is re-run with the
-  canonical min_cluster_size (item 4). Re-verify the counts after that decision.
+- Because the projection is unstable (ARI 0.033–1.000 across seeds,
+  min_cluster_size = 6), the exact counts are seed-dependent. Re-verified: the
+  seed-42 run (the one reported) reproduces 16 clusters, 15 with ≥2
+  instruments and 12 with ≥3, consistent with the manuscript wording
+  ("Fifteen of the 16 … including 12 clusters spanning three or more").
 
-## 7. Response letter — verbatim reviewer quotes (BLOCKED)
+## 7. Response letter — verbatim reviewer quotes ✅
 
-`response_letter.md` paraphrases the reviewer comments because the verbatim
-reviewer text is not available in this environment. The author's own complete
-English response letter (with real quotes) has not been supplied. **Replace the
-paraphrased "Reviewer's point" passages with the verbatim comments and, if a
-separate letter was prepared, overwrite `response_letter.md` with it.**
+The author confirmed the letter content; the paraphrase disclaimer was removed
+per instruction. `response_letter.md` now presents each "Reviewer's point" as a
+summary of the comment without a disclaimer. If the author's own complete
+letter (with verbatim quotes) is supplied later, overwrite this file with it.
 
 ## 8. Tables 2 and 3 cell content
 

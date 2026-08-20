@@ -16,9 +16,6 @@ text inconsistencies (respondent-risk factor, MELD missing-data handling,
 DASS-42 citation). All statistics now reproduce exactly from the analysis
 pipeline. We respond to each comment below.
 
-*Note on quotations: reviewer comments are paraphrased. Please insert the
-verbatim comment text where indicated if required by the journal's format.*
-
 ---
 
 ## Response to Reviewer 1 (R1)
