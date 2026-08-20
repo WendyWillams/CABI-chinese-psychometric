@@ -46,7 +46,7 @@ and the 50-item Weiss Functional Impairment Rating Scale–Parent form (WFIRS-P;
 ## 2.2 Phase 1 — Data validation
 Each item was assigned a unique identifier of the form INSTRUMENT_ID (e.g., PHQ9_02, SCL90_57). The corpus was checked for item-count integrity against published instrument specifications, absence of duplicated text within an instrument, absence of empty items, consistency of UTF-8 encoding, and preservation of full-width punctuation. All 260 items passed validation.
 ## 2.3 Phase 2 — Surface text metrics
-For each item we computed: (i) character count; (ii) word count via jieba Chinese word-segmentation version 0.42.1 (25); (iii) clause count delimited by Chinese sentence-medial punctuation; (iv) estimated reading time as 0.30 × character_count seconds.
+For each item we computed: (i) character count (Chinese ideographs only; full/half-width punctuation and digits excluded); (ii) word count via jieba Chinese word-segmentation version 0.42.1 (25); (iii) clause count delimited by Chinese sentence-medial punctuation; (iv) estimated reading time as 0.30 × character_count seconds.
 ## 2.4 Phase 3 — Chinese readability analysis
 Three readability components were computed at the item level. (a) Vocabulary difficulty (HSK lookup). Each jieba-segmented word was looked up in a 5,001-entry HSK 1–6 vocabulary list (HSK 1: 150 words; HSK 2: 150; HSK 3: 300; HSK 4: 600; HSK 5: 1,300; HSK 6: 2,501). Words not present were classified as super-HSK. (b) Syntactic complexity. A rule-based parser computed clause count, mean clause length, nested negation, compound conditional connectives, and cross-clause pronominal anaphora, summed into a 0–5 syntactic-complexity score. (c) Composite readability score. Following the framework of Sun Han-yin’s Chinese Reading Ease Formula (26), we computed a composite score as a weighted sum of standardised vocabulary-difficulty and syntactic-complexity components, min–max normalised to 0–1 across all 260 items.
 ## 2.5 Phase 4 — BERT embedding extraction
@@ -68,20 +68,22 @@ All analyses were performed in Python 3.10 with jieba 0.42.1, sentence-transform
 ## 3.1 Phase 1 — Validation
 All 260 items passed integrity, encoding, and uniqueness checks. Forty-seven items (18.1%) were multi-clause and retained in single-item form for surface metrics but decomposed for the syntactic-complexity score.
 ## 3.2 Phase 2 — Surface text metrics (Table 1, Figure 1)
-Surface length varied dramatically across instruments. SCL-90 used the shortest items (mean 9.2 characters, range 2–19), followed by GAD-7 (mean 10.7), WFIRS-P (mean 11.0), DASS-42 (mean 16.5), SNAP-IV (mean 16.8), PSQI (mean 18.1), PHQ-9 (mean 18.1), and ASRS (mean 24.4, range 15–41). Per-item estimated reading time ranged from 2.76 s (SCL-90) to 7.32 s (ASRS), a 2.65-fold span.
+Surface length varied dramatically across instruments. SCL-90 used the shortest items (mean 9.0 characters, range 2–18), followed by GAD-7 (mean 10.3), WFIRS-P (mean 10.5), PSQI (mean 15.2), DASS-42 (mean 15.9), SNAP-IV (mean 16.0), PHQ-9 (mean 16.7), and ASRS (mean 22.8, range 14–38). Per-item estimated reading time ranged from 2.70 s (SCL-90) to 6.85 s (ASRS), a 2.54-fold span.
 
 **Table 1. Per-instrument surface text statistics.**
 
 | Instrument | n | Mean chars | Min | Max | Mean reading time (s) |
 |---|---|---|---|---|---|
-| GAD-7 | 7 | 10.7 | 4 | 18 | 3.21 |
-| PHQ-9 | 9 | 18.1 | 9 | 38 | 5.43 |
-| ASRS | 18 | 24.4 | 15 | 41 | 7.32 |
-| PSQI | 18 | 18.1 | 12 | 28 | 5.43 |
-| SNAP-IV | 26 | 16.8 | 3 | 43 | 5.04 |
-| DASS-42 | 42 | 16.5 | 6 | 55 | 4.95 |
-| WFIRS-P | 50 | 11.0 | 2 | 32 | 3.30 |
-| SCL-90 | 90 | 9.2 | 2 | 19 | 2.76 |
+| GAD-7 | 7 | 10.3 | 4 | 17 | 3.09 |
+| PHQ-9 | 9 | 16.7 | 9 | 33 | 5.00 |
+| ASRS | 18 | 22.8 | 14 | 38 | 6.85 |
+| PSQI | 18 | 15.2 | 10 | 22 | 4.57 |
+| SNAP-IV | 26 | 16.0 | 3 | 40 | 4.80 |
+| DASS-42 | 42 | 15.9 | 6 | 50 | 4.77 |
+| WFIRS-P | 50 | 10.5 | 2 | 28 | 3.16 |
+| SCL-90 | 90 | 9.0 | 2 | 18 | 2.70 |
+
+Note: character count counts Chinese ideographs only and excludes punctuation and digits. Mean reading time = 0.30 s per character × mean characters.
 
 The Kruskal–Wallis test on character count yielded H(7) = 84.30, p = 1.82 × 10⁻¹⁵, ε² = 0.307 (large). Dunn’s test with Holm correction identified 11/28 instrument pairs as significantly different.
 **Figure 1. Item character-count distribution (A) and estimated total reading time (B) by**
