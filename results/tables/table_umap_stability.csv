@@ -1,0 +1,6 @@
+﻿setting,n_clusters,n_noise,n_cross,frac_cross,min_ARI,ARI_vs_UMAP seed=42,ARI_vs_UMAP seed=7,ARI_vs_UMAP seed=123,ARI_vs_UMAP seed=2024,ARI_vs_HDBSCAN on 384-d (cosine)
+HDBSCAN on 384-d (cosine),6,138,5,0.833,0.064,0.082,0.064,0.13,0.088,1.0
+UMAP seed=123,4,0,2,0.5,0.007,0.011,0.007,1.0,0.019,0.13
+UMAP seed=2024,18,33,18,1.0,0.019,0.497,0.525,0.019,1.0,0.088
+UMAP seed=42,23,37,22,0.957,0.011,1.0,0.534,0.011,0.497,0.082
+UMAP seed=7,24,26,23,0.958,0.007,0.534,1.0,0.007,0.525,0.064
