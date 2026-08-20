@@ -41,11 +41,9 @@ SCALE_COLORS = {
     "GAD-7": "#E41A1C", "PHQ-9": "#377EB8", "ASRS": "#4DAF4A", "PSQI": "#984EA3",
     "SNAP-IV": "#FF7F00", "DASS-42": "#A65628", "WFIRS-P": "#F781BF", "SCL-90": "#666666",
 }
-CONSTRUCT_MARKERS = {
-    "抑郁 Depression": "o", "焦虑/恐惧 Anxiety": "^", "睡眠 Sleep": "s",
-    "注意/多动 ADHD": "D", "躯体化 Somatic": "v", "功能损害 Functional": "P",
-    "其他 Other": "X",
-}
+# table4_cluster_assignments.csv stores construct_cat in English-only labels;
+# build the marker map from the data at runtime so it always matches.
+CONSTRUCT_MARKERS = ["o", "^", "s", "D", "v", "P", "X"]
 
 
 def main():
@@ -58,15 +56,21 @@ def main():
                 if g["scale"].nunique() >= 2)
     print(f"Committed clusters: {n_clusters} (cross-scale: {n_hot})")
 
+    # construct categories as stored in the committed table (English labels)
+    constructs = sorted(df["construct_cat"].unique())
+    construct_map = {c: CONSTRUCT_MARKERS[i % len(CONSTRUCT_MARKERS)]
+                     for i, c in enumerate(constructs)}
+    print(f"Construct categories in data: {constructs}")
+
     fig, ax = plt.subplots(figsize=(13, 10))
     for scale in SCALE_ORDER:
-        for construct in list(CONSTRUCT_MARKERS.keys()):
+        for construct in constructs:
             mask = (df["scale"] == scale) & (df["construct_cat"] == construct)
             if mask.sum() == 0:
                 continue
             ax.scatter(
                 df.loc[mask, "umap_x"], df.loc[mask, "umap_y"],
-                c=SCALE_COLORS[scale], marker=CONSTRUCT_MARKERS[construct],
+                c=SCALE_COLORS[scale], marker=construct_map[construct],
                 s=70, alpha=0.75, edgecolors="white", linewidths=0.5,
             )
 
@@ -83,8 +87,8 @@ def main():
                markersize=10, label=s) for s in SCALE_ORDER
     ]
     construct_handles = [
-        Line2D([0], [0], marker=CONSTRUCT_MARKERS[c], color="w", markerfacecolor="#444444",
-               markersize=10, label=c) for c in CONSTRUCT_MARKERS
+        Line2D([0], [0], marker=construct_map[c], color="w", markerfacecolor="#444444",
+               markersize=10, label=c) for c in constructs
     ]
 
     # scale legend OUTSIDE the axes (was upper-left, inside, occluding points)
