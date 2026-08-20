@@ -1,0 +1,4 @@
+﻿metric,hypothesis,observed_eps2,calibrated_lambda,power_0.05
+char_count,H1a,0.307,0.161,1.0
+pct_not_in_hsk,H1a,0.106,3.326,0.955
+readability_composite,H1b,0.039,4.859,0.193
