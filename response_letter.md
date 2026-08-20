@@ -276,9 +276,7 @@ wrong. We replaced reference 22 with Chan et al. (2012), *Extending the
 utility of the Depression Anxiety Stress Scale by examining its psychometric
 properties in Chinese settings*, Psychiatry Research 200:879–883
 (doi: 10.1016/j.psychres.2012.06.041), and updated Section 2.1 accordingly.
-*Editorial note: the bibliographic details of Chan et al. (2012) are verified
-(PubMed PMID 22921506); the authors will double-check that the paper's DASS-42
-(42-item) coverage is confirmed in its abstract before final submission.*
+*(DASS-42 coverage verification pending — see pending_items.md.)*
 
 **Where changed.** Section 2.1; Reference 22.
 
