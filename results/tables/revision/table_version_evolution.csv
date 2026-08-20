@@ -1,0 +1,9 @@
+﻿scale,v1_bert_cabi,v1_bert_rank,published_total_cabi,published_total_rank,final_peritem_cabi,final_peritem_rank,rank_shift_published_to_final
+PHQ-9,0.5733,2,0.7764,1,0.8885,1,0
+DASS-42,0.5518,3,0.745,2,0.6681,2,0
+ASRS,0.3542,4,0.5243,4,0.6596,3,1
+GAD-7,0.2244,8,0.4701,5,0.4931,4,1
+SNAP-IV,0.2752,7,0.4483,6,0.4584,5,1
+SCL-90,0.6275,1,0.6998,3,0.4498,6,-3
+PSQI,0.3396,5,0.2222,8,0.2662,7,1
+WFIRS-P,0.3194,6,0.3858,7,0.2595,8,-1

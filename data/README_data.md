@@ -63,7 +63,10 @@ validation literature, e.g.:
 - **SCL-90** — Derogatis, L.R. (1977); Chinese validation: 王征宇 (1984).
 - **PHQ-9 / GAD-7** — Kroenke & Spitzer; Chinese validation discussion in the
   PHQ/GAD literature.
-- **DASS-42** — Lovibond & Lovibond (1995); Chinese version: Gong et al. (2010).
+- **DASS-42** — Lovibond & Lovibond (1995); Chinese version: Chan et al. (2012),
+  *Psychiatry Research*, 200(2-3), 879-883.
+  NOTE: do **not** cite Gong et al. (2010) here — that paper validates the
+  21-item short form (DASS-21), not the 42-item version analysed in this study.
 - **PSQI** — Buysse et al. (1989); Chinese version: Liu et al. (1996).
 - **ASRS** — Kessler et al. (2005), WHO Adult ADHD Self-Report Scale.
 - **SNAP-IV** — Swanson et al.; Chinese norms in the ADHD literature.

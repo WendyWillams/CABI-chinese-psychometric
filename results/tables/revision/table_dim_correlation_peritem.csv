@@ -1,0 +1,5 @@
+﻿,reading_time,readability,abstraction,mismatch
+reading_time,1.0,0.3957,0.1801,-0.0566
+readability,0.3957,1.0,0.1658,0.3174
+abstraction,0.1801,0.1658,1.0,0.221
+mismatch,-0.0566,0.3174,0.221,1.0

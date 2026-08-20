@@ -1,0 +1,9 @@
+﻿scale,norm_reading_time,norm_readability,norm_abstraction,norm_mismatch,cabi_equal,cabi_pca,cabi_entropy,rank_equal,rank_pca,rank_entropy,pc1_explained_variance,pca_role
+PHQ-9,0.5539,1.0,1.0,1.0,0.8885,0.9856,0.8527,1,1,1,0.4325,"sensitivity check only, not an alternative primary specification"
+DASS-42,0.4987,0.4865,0.8697,0.8174,0.6681,0.7705,0.6393,2,2,3,0.4325,"sensitivity check only, not an alternative primary specification"
+ASRS,1.0,0.5184,0.5,0.6201,0.6596,0.569,0.7001,3,5,2,0.4325,"sensitivity check only, not an alternative primary specification"
+GAD-7,0.0922,0.1041,0.8824,0.8937,0.4931,0.7284,0.4321,4,3,5,0.4325,"sensitivity check only, not an alternative primary specification"
+SNAP-IV,0.5056,0.6354,0.638,0.0544,0.4584,0.3915,0.4456,5,6,4,0.4325,"sensitivity check only, not an alternative primary specification"
+SCL-90,0.0,0.4346,0.5824,0.7821,0.4498,0.6211,0.4042,6,4,6,0.4325,"sensitivity check only, not an alternative primary specification"
+PSQI,0.4494,0.0,0.0,0.6154,0.2662,0.2694,0.3045,7,7,7,0.4325,"sensitivity check only, not an alternative primary specification"
+WFIRS-P,0.1092,0.491,0.4376,0.0,0.2595,0.2549,0.2314,8,8,8,0.4325,"sensitivity check only, not an alternative primary specification"

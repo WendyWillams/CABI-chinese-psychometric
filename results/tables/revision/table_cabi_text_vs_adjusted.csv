@@ -1,0 +1,9 @@
+﻿scale,respondent_type,norm_mismatch_text,norm_mismatch_adjusted,CABI_text,CABI_adjusted,rank_text,rank_adjusted,rank_shift,cabi_delta
+PHQ-9,self-report,1.0,1.0,0.8885,0.8885,1,1,0,0.0
+DASS-42,self-report,0.5251,0.8174,0.595,0.6681,2,2,0,0.0731
+ASRS,self-report,0.0124,0.6201,0.5077,0.6596,4,3,1,0.1519
+GAD-7,self-report,0.7236,0.8937,0.4506,0.4931,5,4,1,0.0425
+SNAP-IV,proxy (parent/teacher),0.4474,0.0544,0.5566,0.4584,3,5,-2,-0.0983
+SCL-90,self-report,0.4336,0.7821,0.3626,0.4498,6,6,0,0.0871
+PSQI,self-report,0.0,0.6154,0.1123,0.2662,8,7,1,0.1538
+WFIRS-P,proxy (parent/teacher),0.1645,0.0,0.3006,0.2595,7,8,-1,-0.0411

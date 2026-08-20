@@ -1,0 +1,6 @@
+﻿deepseek_band,n,n_exact,agreement_rate,qwen_lower,qwen_higher,n_diff_ge2
+1,5,5,1.0,0,0,0
+2,7,4,0.5714,3,0,0
+3,33,12,0.3636,15,6,0
+4,45,35,0.7778,8,2,5
+5,10,3,0.3,7,0,4

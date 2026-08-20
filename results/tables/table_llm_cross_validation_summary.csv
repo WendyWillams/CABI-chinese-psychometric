@@ -1,2 +1,2 @@
-﻿model_a,model_b,n_items,spearman_rho,spearman_p,pearson_r,pearson_p,qwen_mean,qwen_sd,deepseek_mean,deepseek_sd
-Qwen/qwen-plus,DeepSeek/deepseek-chat,100,0.6563,1.238304033850573e-13,0.6823,5.4116002439522726e-15,3.113,1.112,3.48,0.948
+﻿model_a,model_b,n_items,spearman_rho,spearman_p,pearson_r,pearson_p,qwen_mean,qwen_sd,deepseek_mean,deepseek_sd,kappa_quadratic,kappa_linear,kappa_unweighted,n_exact_agreement,n_within_1,n_diff_ge_2
+Qwen/qwen-plus,DeepSeek/deepseek-chat,100,0.6563,1.238304033850573e-13,0.6823,5.411600243952273e-15,3.113,1.112,3.48,0.948,0.6246,0.5393,0.4297,59,91,9
