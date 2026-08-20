@@ -106,7 +106,7 @@ def plot_figure1(df):
     ax.axhline(y=12, color="#E74C3C", linestyle="--", linewidth=1.2, alpha=0.8)
     ax.text(
         7.6, 12.5,
-        "Median adult clause-comprehension threshold\n(~12 chars/clause)",
+        "Illustrative reference at 12 chars/item",
         fontsize=8, color="#E74C3C", ha="right", va="bottom",
     )
 
