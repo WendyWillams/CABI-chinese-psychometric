@@ -27,7 +27,10 @@ CLAUSE_DELIMITERS = re.compile(r"[，,；;。！？!?]")
 CHINESE_CHAR = re.compile(r"[一-鿿]")
 PUNCTUATION = re.compile(r"[^\w\s]", re.UNICODE)
 
-# Reading speed: ~1 char ≈ 0.3s for healthy adult (Sun & Just, 2011)
+# Reading speed: 0.30 s/char — conservative modelling assumption, NOT empirically
+# calibrated. Fluent Chinese paragraph reading ≈ 0.10 s/char; 3x slower rate assumed
+# for effortful item comprehension. Ranking is invariant to this constant
+# (see table_reading_speed_invariance.csv).
 READING_SPEED_SEC_PER_CHAR = 0.3
 
 SCALE_ORDER = ["GAD-7", "PHQ-9", "ASRS", "PSQI", "SNAP-IV", "DASS-42", "WFIRS-P", "SCL-90"]
@@ -103,19 +106,19 @@ def plot_figure1(df):
     ax.axhline(y=12, color="#E74C3C", linestyle="--", linewidth=1.2, alpha=0.8)
     ax.text(
         7.6, 12.5,
-        "中位成人短句理解阈值\n(~12字/子句)",
+        "Median adult clause-comprehension threshold\n(~12 chars/clause)",
         fontsize=8, color="#E74C3C", ha="right", va="bottom",
     )
 
-    ax.set_xlabel("量表 (Scale)", fontsize=11)
-    ax.set_ylabel("题目字数 (Character Count)", fontsize=11)
-    ax.set_title("A. 各量表题目字数分布", fontsize=13, fontweight="bold")
+    ax.set_xlabel("Instrument (Scale)", fontsize=11)
+    ax.set_ylabel("Item Character Count", fontsize=11)
+    ax.set_title("A. Item character-count distribution", fontsize=13, fontweight="bold")
     ax.tick_params(axis="x", rotation=30)
 
     from matplotlib.patches import Patch
     legend_elements = [
-        Patch(facecolor=POPULATION_COLORS["成人"], label="成人量表 (Adult)"),
-        Patch(facecolor=POPULATION_COLORS["儿童"], label="儿童量表 (Child, parent-rated)"),
+        Patch(facecolor=POPULATION_COLORS["成人"], label="Adult instruments"),
+        Patch(facecolor=POPULATION_COLORS["儿童"], label="Child instruments (parent-rated)"),
     ]
     ax.legend(handles=legend_elements, loc="upper left", fontsize=9)
 
@@ -130,8 +133,8 @@ def plot_figure1(df):
         ax2.text(bar.get_width() + 0.05, bar.get_y() + bar.get_height() / 2,
                  f"{val:.1f} min", va="center", fontsize=9)
 
-    ax2.set_xlabel("估计阅读时间 (Estimated Reading Time, min)", fontsize=11)
-    ax2.set_title("B. 量表总阅读时间估算", fontsize=13, fontweight="bold")
+    ax2.set_xlabel("Estimated reading time (min)", fontsize=11)
+    ax2.set_title("B. Estimated total reading time", fontsize=13, fontweight="bold")
     ax2.invert_yaxis()
 
     plt.tight_layout()

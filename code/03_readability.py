@@ -150,13 +150,13 @@ def make_scale_table(df_read):
 
 def plot_heatmap(scale_table):
     display_metrics = {
-        "chars_per_clause": "字/子句\nChars/Clause",
-        "pct_not_in_hsk": "超HSK词占比\n%Non-HSK",
-        "pct_advanced_total": "高级词占比\n%Advanced",
-        "mean_hsk_level": "平均HSK等级\nMean HSK Lv",
-        "sun_readability": "孙氏可读性\nSun R",
-        "syntactic_depth": "句法深度\nSyn Depth",
-        "readability_composite": "综合可读性\nComposite",
+        "chars_per_clause": "Chars/Clause",
+        "pct_not_in_hsk": "%Non-HSK",
+        "pct_advanced_total": "%Advanced",
+        "mean_hsk_level": "Mean HSK Lv",
+        "sun_readability": "Sun R",
+        "syntactic_depth": "Syn Depth",
+        "readability_composite": "Composite",
     }
 
     data = scale_table[list(display_metrics.keys())].copy()
@@ -170,10 +170,10 @@ def plot_heatmap(scale_table):
         data_norm, annot=data.round(2).values, fmt="",
         cmap="YlOrRd", linewidths=0.8, linecolor="white",
         xticklabels=data.columns, yticklabels=data.index,
-        cbar_kws={"label": "归一化难度 (Normalized Difficulty)", "shrink": 0.8},
+        cbar_kws={"label": "Normalized Difficulty", "shrink": 0.8},
         ax=ax,
     )
-    ax.set_title("各量表可读性指标热力图\nReadability Metrics Heatmap by Scale", fontsize=14, fontweight="bold", pad=15)
+    ax.set_title("Readability Metrics Heatmap by Instrument", fontsize=14, fontweight="bold", pad=15)
     ax.set_ylabel("")
     ax.tick_params(axis="x", rotation=0)
     ax.tick_params(axis="y", rotation=0)

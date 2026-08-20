@@ -42,8 +42,7 @@ T1 = PROJECT_ROOT / "results" / "tables" / "table1_basic_stats.csv"
 
 SCALE_ORDER = ["GAD-7", "PHQ-9", "ASRS", "PSQI", "SNAP-IV", "DASS-42", "WFIRS-P", "SCL-90"]
 DIMS = ["norm_reading_time", "norm_readability", "norm_abstraction", "norm_mismatch"]
-DIM_LABELS = ["阅读时间\nReading Time", "可读性难度\nReadability",
-              "语义抽象度\nAbstraction", "教育错配惩罚\nMismatch"]
+DIM_LABELS = ["Reading Time", "Readability", "Abstraction", "Mismatch"]
 np.random.seed(42)
 
 
@@ -73,8 +72,7 @@ def fig4_radar(df):
     ax.set_xticklabels(DIM_LABELS, fontsize=11)
     ax.set_ylim(0, 1)
     ax.set_yticks([0.2, 0.4, 0.6, 0.8, 1.0])
-    ax.set_title("CABI 四维认知负担雷达图 (per-item 口径)\n"
-                 "CABI Component Radar — Per-item corrected", fontsize=13,
+    ax.set_title("CABI Component Radar (per-item corrected)", fontsize=13,
                  fontweight="bold", pad=30)
     ax.legend(loc="upper right", bbox_to_anchor=(1.25, 1.1), fontsize=10)
     plt.tight_layout()
@@ -93,7 +91,7 @@ def fig5_sensitivity(df):
     y = np.arange(len(order))
     ax.barh(y, base, color="#4C72B0", alpha=0.85, height=0.55)
     ax.errorbar(base, y, xerr=[base - lo, hi - base], fmt="none",
-                ecolor="#C44E52", capsize=4, elinewidth=1.5, label="±20% 权重敏感性")
+                ecolor="#C44E52", capsize=4, elinewidth=1.5, label="±20% weight sensitivity")
     for i, scale in enumerate(order):
         ax.text(base[scale] + 0.01, i, f"{base[scale]:.3f}", va="center", fontsize=9)
     # honest DASS-42 / ASRS overlap
@@ -108,9 +106,8 @@ def fig5_sensitivity(df):
                     solid_capstyle="butt")
     ax.set_yticks(y)
     ax.set_yticklabels(order)
-    ax.set_xlabel("CABI 指数 (0-1)", fontsize=12)
-    ax.set_title("各量表 CABI 排名及权重敏感性 (per-item 口径)\n"
-                 "CABI Ranking with ±20% Weight Sensitivity — Per-item corrected",
+    ax.set_xlabel("CABI Index (0-1)", fontsize=12)
+    ax.set_title("CABI Ranking with ±20% Weight Sensitivity (per-item corrected)",
                  fontsize=13, fontweight="bold")
     ax.legend(loc="lower right", fontsize=10)
     ax.set_xlim(0, 1.05)
@@ -142,8 +139,7 @@ def fig6_weight_robustness(df):
     ax.set_xticks(x)
     ax.set_xticklabels(out.index.tolist(), fontsize=11)
     ax.set_ylabel("CABI Score", fontsize=12)
-    ax.set_title("CABI 多权重稳健性分析 (per-item 口径): 等权 / PCA / 信息熵赋权\n"
-                 "CABI Ranking Robustness: Equal vs PCA vs Entropy — Per-item corrected",
+    ax.set_title("CABI Ranking Robustness: Equal vs PCA vs Entropy Weighting (per-item corrected)",
                  fontsize=13, fontweight="bold")
     ax.legend(fontsize=10)
     ax.set_ylim(0, 1.08)

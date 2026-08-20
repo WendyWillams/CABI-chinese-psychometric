@@ -73,7 +73,7 @@ def main():
     ax.set_xlabel("UMAP Dimension 1", fontsize=12)
     ax.set_ylabel("UMAP Dimension 2", fontsize=12)
     ax.set_title(
-        "260个量表题目的语义空间投影\n"
+        "Semantic embedding projection of 260 items\n"
         "Cross-instrument semantic overlap reveals redundancy in routine assessment packages",
         fontsize=13, fontweight="bold", pad=15,
     )
@@ -88,11 +88,11 @@ def main():
     ]
 
     # scale legend OUTSIDE the axes (was upper-left, inside, occluding points)
-    leg1 = ax.legend(handles=scale_handles, title="量表 Scale (color)",
+    leg1 = ax.legend(handles=scale_handles, title="Scale (color)",
                      loc="upper left", bbox_to_anchor=(1.02, 1.0), fontsize=9,
                      title_fontsize=10, framealpha=0.9)
     ax.add_artist(leg1)
-    ax.legend(handles=construct_handles, title="构念 Construct (shape)",
+    ax.legend(handles=construct_handles, title="Construct (shape)",
               loc="lower right", fontsize=9, title_fontsize=10, framealpha=0.7)
 
     plt.tight_layout()
