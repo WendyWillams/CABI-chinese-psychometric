@@ -94,11 +94,15 @@ The super-HSK vocabulary ratio showed a different ordering than character count:
 These results yield strong support for H1a and weak support for H1b: surface-text properties differentiate scales much more sharply than do composite readability indices. The contrast directly previews H2.
 **Figure 2. Readability-metric heatmap by instrument; colour encodes normalized difficulty.**
 
-> [Baseline note: Table 2's cell content is not present in the submitted PDF's text layer and was not reconstructed here; it must be supplied from the source document.]
+**Table 2. Readability metrics by instrument.**
+
+> [Baseline note: cell content not present in the PDF text layer; supply from the source document — data available in results/tables/table2_readability.csv]
 ## 3.4 Phase 4 — Semantic embeddings (Table 3)
 Within-scale mean cosine similarity ranged from 0.313 (WFIRS-P) to 0.648 (PSQI). Across instruments, the top 15 highest-similarity item pairs all exceeded cosine = 0.85, providing strong support for H3. Illustratively, GAD7_01 (“感觉紧张焦虑不安”) and SCL90_57 (“感到紧张或容易紧张”) share cosine = 0.934
 
-> [Baseline note: Table 3's cell content is not present in the submitted PDF's text layer and was not reconstructed here; it must be supplied from the source document.]
+**Table 3. Within-instrument semantic embedding similarity by instrument.**
+
+> [Baseline note: cell content not present in the PDF text layer; supply from the source document — data available in results/tables/table3_embedding_stats.csv]
 
 ## 3.5 Phase 5 — UMAP clustering (Figure 3)
 HDBSCAN identified 16 clusters in the 2-D UMAP projection (seed 42). Fifteen of the 16 clusters contained items from two or more instruments, including 12 clusters spanning three or more; because the projection is stochastic, the exact partition varies across seeds and is presented as indicative (seed-42 projection; Section 4.7, Supplementary S3) (“cross-scale redundancy hotspots”); only four were instrument-specific. Cross-scale hotspots organised around: anxiety/tension (GAD-7, SCL-90, DASS-42), depressed mood/hopelessness (PHQ-9, SCL-90, DASS-42), inattention (ASRS, SNAP-IV, WFIRS-P), somatic complaints (PSQI, SCL-90, DASS-42), irritability (GAD-7, SNAP-IV, SCL-90), and sleep (PSQI, SCL-90, PHQ-9). The four instrument-specific clusters were PSQI’s quantitative sleep-timing questions, ASRS’s organisational-failure items, WFIRS-P’s school-functioning items, and a SCL-90 cluster of paranoid-ideation items.
@@ -111,7 +115,7 @@ HDBSCAN identified 16 clusters in the 2-D UMAP projection (seed 42). Fifteen of 
 Four approaches to sentence-level abstraction were piloted: BERT semantic distance, MELD-SCH lexical averaging, probability-weighted LLM prompting, and anchored single-point LLM rating. The first three failed on face validity or distributional grounds: BERT distance ranked PSQI fill-in items most abstract; MELD averaging compressed variance and agreed only weakly with sentence-level ratings (r = 0.28); probability-weighted prompting produced templated distributions independent of item content. The anchored single-point DeepSeek-V3 protocol passed all sanity checks and spanned the full 1-5 scale. Full iteration details and failure analyses are reported in Supplementary Material S2.
 
 Cross-model convergent validity. On the frozen 100-item subsample, the independent Qwen-Plus ratings converged with DeepSeek-V3 (Spearman ρ = 0.656, p = 1.2 × 10⁻¹³; Pearson r = 0.682, p = 5.4 × 10⁻¹⁵; quadratic-weighted Cohen’s κ = 0.625, conventionally interpreted as substantial agreement). Ratings matched exactly on 59/100 items and within one point on 91/100; of the 41 discrepant items, 33 were rated lower by Qwen-Plus (overall means 3.11 vs 3.48), a systematic shift removed by min–max normalisation before CABI computation. Divergence was concentrated both at the mid-scale (rating ≈ 3) and at the abstract end (rating 5, agreement 3/10); the full 5 × 5 confusion matrix is provided in Supplementary Table S1. This convergence between two independently developed LLMs indicates that the abstraction signal is not an artefact of a single model architecture, supporting the construct validity of the LLM-based abstraction dimension.
-## 3.8 Four-dimension independence
+## 3.8 Four-dimension independence (Table 4)
 Item-level Pearson correlations across the four CABI dimensions (n = 235 with complete data; 25 items had missing MELD or syntactic complexity values) are shown in Table 4.
 **Table 4. Four-dimension correlation matrix (item-level, n = 235).**
 
@@ -123,7 +127,7 @@ Item-level Pearson correlations across the four CABI dimensions (n = 235 with co
 | mismatch | | | | 1.00 |
 
 Maximum |r| = 0.384 (reading_time × readability), below the 0.70 threshold. The four dimensions thus show limited pairwise collinearity; they are not claimed to be statistically independent.
-## 3.9 Final CABI ranking
+## 3.9 Final CABI ranking (Table 5)
 Table 5 presents the CABI ranking with sensitivity intervals derived from ±20% perturbation of all four weights.
 
 **Table 5. CABI ranking with sensitivity intervals.**
@@ -145,7 +149,7 @@ PHQ-9 ranks first at CABI = 0.889 [0.873, 0.906]; DASS-42 second at 0.668 [0.657
 Honest reporting of the DASS-42 / ASRS boundary. The sensitivity intervals of DASS-42 [0.657, 0.678] and ASRS [0.642, 0.676] overlap in the range [0.657, 0.676] — a 0.018-wide zone. At certain weight perturbations within ±20%, ASRS can match or marginally exceed DASS-42, so the second and third places are better described as an adjacent high-burden pair than as a strictly ordered #2/#3. Under the per-item specification, the sensitivity intervals of PHQ-9 [0.873, 0.906] and DASS-42 [0.657, 0.678] no longer overlap (gap = 0.195), so the first-place ranking of PHQ-9 is robust across the entire ±20% weight-perturbation range. The adjacent pair DASS-42 [0.657, 0.678] and ASRS [0.642, 0.676] shows overlapping intervals and is better described as a secondary high-burden cluster than as a strictly ordered pair.
 
 **Figure 5. CABI ranking with ±20% weight-perturbation sensitivity intervals.**
-## 3.9.1 Robustness to weighting scheme
+## 3.9.1 Robustness to weighting scheme (Table 7)
 The ±20% perturbation above varies the equal-weight specification locally. To test whether the ranking depends on the equal-weight assumption itself, we recomputed CABI under two fully data-driven weighting schemes that use no investigator judgement: principal-component-analysis (PCA) weights, derived from the loadings of the first principal component of the four-dimension matrix, and entropy weights, derived from the information dispersion (Shannon entropy) of each dimension across the eight instruments (Table 7, Figure 6). PCA assigned the largest weight to mismatch (0.414) and abstraction (0.382), followed by readability (0.171) and reading time (0.032); entropy weights were more balanced (range 0.169–0.330).
 **Table 7. CABI ranking under three weighting schemes.**
 
@@ -164,7 +168,7 @@ Spearman ρ vs Equal — 0.881 0.952
 
 Across all three schemes, PHQ-9 ranked first (ranks #1, #1, #1), with DASS-42 and ASRS in the next tier. Pairwise Spearman rank correlations between schemes were high (Equal–PCA ρ = 0.881, p = 0.004; Equal–Entropy ρ = 0.952, p < 0.001; PCA–Entropy ρ = 0.738, p = 0.037), indicating that the CABI ranking is robust to weighting choice. The purely data-driven PCA scheme placed PHQ-9 first with the widest margin (CABI = 0.986), indicating that its high cognitive density is driven by the data structure rather than by the equal-weight specification. The principal scheme-dependent movement was ASRS, which rose from #3 (equal) to #2 (entropy) but fell to #5 under PCA weighting because its reading-time advantage carries little weight when reading time is down-weighted; this does not affect the leading position of PHQ-9.
 **Figure 6. CABI ranking under three weighting schemes (equal, PCA, entropy).**
-## 3.10 Comparison across methodological versions
+## 3.10 Comparison across methodological versions (Table 6)
 Table 6 traces the ranking evolution across the three CABI versions. The shift from BERT-distance abstraction (v1) to sentence-level LLM abstraction (final) substantially reorders the middle and lower bands but stably keeps PHQ-9 and DASS-42 at the top.
 
 **Table 6. CABI ranking evolution across methodological versions.**
@@ -204,13 +208,44 @@ Data Availability Statement The datasets and analysis code supporting the conclu
 
 versions of the eight instruments are available from their original validation publications cited herein. Repository URL: [to be provided on acceptance]. Ethics Statement Ethical review and approval were not required for this study. The analysis was performed exclusively on the published Chinese-language item text of eight standardized psychometric instruments. No human participants, identifiable personal data, or animal subjects were involved. The study is exempt from institutional review board review under the Chinese Ministry of Science and Technology “Measures for the Ethical Review of Life Sciences and Medical Research Involving Humans” (2023). Author Contributions WZ: Conceptualization, Methodology, Software, Formal analysis, Investigation, Data curation, Visualization, Writing – original draft, Writing – review and editing. GZ: Investigation (item extraction and verification), Validation, Writing – review and editing. XT: Investigation (item extraction and verification), Validation, Writing – review and editing. JZ: Software (code debugging and optimization), Conceptualization (research ideation refinement), Writing – review and editing. All authors contributed to the article and approved the submitted version. Funding The authors declare that no financial support was received for the research, authorship, and/or publication of this article. Conflict of Interest The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest. Publisher’s Note All claims expressed in this article are solely those of the authors and do not necessarily represent those of their affiliated organizations, or those of the publisher, the editors and the reviewers. Any product that may be evaluated in this article, or claim that may be made by its manufacturer, is not guaranteed or endorsed by the publisher.
 **References**
-1. Rock PL, Roiser JP, Riedel WJ, Blackwell AD. Cognitive impairment in depression: a systematic review and meta-analysis. Psychol Med (2014) 44:2029–40. doi: 10.1017/S0033291713002535 2. Semkovska M, Quinlivan L, O’Grady T, Johnson R, Collins A, O’Connor J, et al. Cognitive function following a major depressive episode: a systematic review and meta-analysis. Lancet Psychiatry (2019) 6:851–61. doi: 10.1016/S2215-0366(19)30291-3
-
-3. Carretti B, Borella E, Cornoldi C, De Beni R. Role of working memory in explaining the performance of individuals with specific reading comprehension difficulties: a meta-analysis. Learn Individ Differ (2009) 19:246–51. doi: 10.1016/j.lindif.2008.10.002 4. He AJ. The doctor–patient relationship, defensive medicine and overprescription in Chinese public hospitals: evidence from a cross-sectional survey in Shenzhen city. Soc Sci Med (2014) 123:64–71. doi: 10.1016/j.socscimed.2014.10.055 5. Cheng F-C. Defensive medicine or economically motivated corruption? A Confucian reflection on physician care in China today. J Med Philos (2007) 32:635–48. doi: 10.1080/03605310701680999 6. Reuveni I, Pelov I, Reuveni H, Bonne O, Canetti L. Cross-sectional survey on defensive practices and defensive behaviours among Israeli psychiatrists. BMJ Open (2017) 7:e014153. doi: 10.1136/bmjopen-2016-014153 7. Aiyegbusi OL, Cruz Rivera S, Roydhouse J, Kamudoni P, Alder Y, Anderson N, et al. Recommendations to address respondent burden associated with patient-reported outcome assessment. Nat Med (2024) 30:650–9. doi: 10.1038/s41591-024-02827-9 8. Serrano D, Cella D, Husereau D, King-Kallimanis B, Mendoza T, Salmonson T, et al. Administering selected subscales of patient-reported outcome questionnaires to reduce patient burden and increase relevance: a position statement on a modular approach. Qual Life Res (2024) 33:909–17. doi: 10.1007/s11136-023-03587-8 9. McHugh RK, Behar E. Readability of self-report measures of depression and anxiety. J Consult Clin Psychol (2009) 77:1100–12. doi: 10.1037/a0017124 10. Nickel J, Shanmugam S, Jona N, Shah K, Gligorovic P. Readability of English-language self-report measures in bipolar disorder. Prim Care Companion CNS Disord (2025) 27:24m03892. 11. Nickel J, Shanmugam SK, Khan A, Shah K, Gligorovic P. Readability of self-reported measures in psychosis. Prim Care Companion CNS Disord (2026) 28:25m04077. 12. Dang W, Xu Y, Ji J, Wang K, Zhao S, Yu B, et al. Study of the SCL-90 scale and changes in the Chinese norms. Front Psychiatry (2020) 11:524395. doi: 10.3389/fpsyt.2020.524395 13. Tang Q, Cheng Z, Yuan A, Deng Y. Application and analysis of SCL-90 in China. Chin J Clin Psychol (1999) 7:16–20. 14. Zhong S-L, Wang S-B, Ding K-R, Tan W-Y, Zhou L. Low mental health literacy is associated with depression and anxiety among adults: a population-based survey of 16,715 adults in China. BMC Public Health (2024) 24:2721. doi: 10.1186/s12889-024-20020-y
-
-15. Spitzer RL, Kroenke K, Williams JBW, Löwe B. A brief measure for assessing generalized anxiety disorder: the GAD-7. Arch Intern Med (2006) 166:1092–7. doi: 10.1001/archinte.166.10.1092 16. Kroenke K, Spitzer RL, Williams JBW. The PHQ-9: validity of a brief depression severity measure. J Gen Intern Med (2001) 16:606–13. doi: 10.1046/j.1525-1497.2001.016009606.x 17. Kessler RC, Adler L, Ames M, Demler O, Faraone S, Hiripi E, et al. The World Health Organization Adult ADHD Self-Report Scale (ASRS): a short screening scale for use in the general population. Psychol Med (2005) 35:245–56. doi: 10.1017/S0033291704002892 18. Buysse DJ, Reynolds CF III, Monk TH, Berman SR, Kupfer DJ. The Pittsburgh Sleep Quality Index: a new instrument for psychiatric practice and research. Psychiatry Res (1989) 28:193–213. doi: 10.1016/0165-1781(89)90047-4 19. Liu XC, Tang MQ, Hu L, Wang A, Wu H, Zhao G, et al. Reliability and validity of the Pittsburgh Sleep Quality Index. Chin J Psychiatry (1996) 29:103–7. 20. Swanson JM, Kraemer HC, Hinshaw SP, Arnold LE, Conners CK, Abikoff HB, et al. Clinical relevance of the primary findings of the MTA: success rates based on severity of ADHD and ODD symptoms at the end of treatment. J Am Acad Child Adolesc Psychiatry (2001) 40:168–79. doi: 10.1097/00004583-200102000-00011 21. Lovibond PF, Lovibond SH. The structure of negative emotional states: comparison of the Depression Anxiety Stress Scales (DASS) with the Beck Depression and Anxiety Inventories. Behav Res Ther (1995) 33:335–43. doi: 10.1016/0005-7967(94)00075-U 22. Chan RCK, Xu T, Huang J, Wang Y, Zhao Q, Shum DHK, O'Gorman J, Potangaroa R. Extending the utility of the Depression Anxiety Stress scale by examining its psychometric properties in Chinese settings. Psychiatry Res (2012) 200:879–83. doi: 10.1016/j.psychres.2012.06.041 23. Jin H, Wu W-Y, Zhang M-Y. Preliminary analysis of SCL-90 evaluation results in Chinese normal adults. Chin J Nerv Ment Dis (1986) 12:260–3. 24. Qian Y, Du Q-X, Qu S, Wang Y-F. Reliability and validity of the Chinese version of Weiss Functional Impairment Rating Scale–Parent Form for school-age children. Chin Ment Health J (2011) 25:767–71. 25. Sun J. Jieba: Chinese text segmentation (2012). Available online at: https://github.com/fxsjy/jieba (Accessed May 31, 2026). 26. Sun HY. Zhongwen yidongxing gongshi [A Chinese readability formula] [master’s thesis]. Beijing: Beijing Normal University (1992). 27. Reimers N, Gurevych I. Sentence-BERT: sentence embeddings using Siamese BERT-networks. In: Proceedings of the 2019 Conference on Empirical Methods in Natural
-
-Language Processing (EMNLP). Hong Kong: Association for Computational Linguistics (2019). p. 3982–92. doi: 10.18653/v1/D19-1410 28. McInnes L, Healy J, Melville J. UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction. arXiv [Preprint] (2018). arXiv:1802.03426. doi: 10.48550/arXiv.1802.03426 29. McInnes L, Healy J, Saul N, Großberger L. UMAP: Uniform Manifold Approximation and Projection. J Open Source Softw (2018) 3:861. doi: 10.21105/joss.00861 30. Tomczak M, Tomczak E. The need to report effect size estimates revisited: an overview of some recommended measures of effect size. Trends Sport Sci (2014) 1:19–25. 31. Dunn OJ. Multiple comparisons using rank sums. Technometrics (1964) 6:241–52. doi: 10.1080/00401706.1964.10490181 32. Holm S. A simple sequentially rejective multiple test procedure. Scand J Stat (1979) 6:65–70. 33. Xu X, Li J. Concreteness/abstractness ratings for two-character Chinese words in MELD-SCH. PLOS ONE (2020) 15:e0232133. doi: 10.1371/journal.pone.0232133 34. Brysbaert M, Pinheiro-Chagas P, Henderson L. Estimating concreteness, valence, and arousal of multiword expressions using GPT-4. Behav Res Methods (2024) 56:8333– 47. doi: 10.3758/s13428-024-02515-z 35. Trott S. Can large language models help augment English psycholinguistic datasets? Behav Res Methods (2024) 56:6082–100. doi: 10.3758/s13428-024-02337-z 36. DeepSeek-AI. DeepSeek-V3 Technical Report. arXiv [Preprint] (2024). arXiv:2412.19437. doi: 10.48550/arXiv.2412.19437 37. Sweller J. Cognitive load during problem solving: effects on learning. Cogn Sci (1988) 12:257–85. doi: 10.1207/s15516709cog1202_4 38. Bai J, Bai S, Chu Y, Cui Z, Dang K, Deng X, et al. Qwen technical report. arXiv [Preprint] (2023). arXiv:2309.16609. doi: 10.48550/arXiv.2309.16609
+1. Rock PL, Roiser JP, Riedel WJ, Blackwell AD. Cognitive impairment in depression: a systematic review and meta-analysis. Psychol Med (2014) 44:2029–40. doi: 10.1017/S0033291713002535 
+2. Semkovska M, Quinlivan L, O’Grady T, Johnson R, Collins A, O’Connor J, et al. Cognitive function following a major depressive episode: a systematic review and meta-analysis. Lancet Psychiatry (2019) 6:851–61. doi: 10.1016/S2215-0366(19)30291-3
+3. Carretti B, Borella E, Cornoldi C, De Beni R. Role of working memory in explaining the performance of individuals with specific reading comprehension difficulties: a meta-analysis. Learn Individ Differ (2009) 19:246–51. doi: 10.1016/j.lindif.2008.10.002 
+4. He AJ. The doctor–patient relationship, defensive medicine and overprescription in Chinese public hospitals: evidence from a cross-sectional survey in Shenzhen city. Soc Sci Med (2014) 123:64–71. doi: 10.1016/j.socscimed.2014.10.055 
+5. Cheng F-C. Defensive medicine or economically motivated corruption? A Confucian reflection on physician care in China today. J Med Philos (2007) 32:635–48. doi: 10.1080/03605310701680999 
+6. Reuveni I, Pelov I, Reuveni H, Bonne O, Canetti L. Cross-sectional survey on defensive practices and defensive behaviours among Israeli psychiatrists. BMJ Open (2017) 7:e014153. doi: 10.1136/bmjopen-2016-014153 
+7. Aiyegbusi OL, Cruz Rivera S, Roydhouse J, Kamudoni P, Alder Y, Anderson N, et al. Recommendations to address respondent burden associated with patient-reported outcome assessment. Nat Med (2024) 30:650–9. doi: 10.1038/s41591-024-02827-9 
+8. Serrano D, Cella D, Husereau D, King-Kallimanis B, Mendoza T, Salmonson T, et al. Administering selected subscales of patient-reported outcome questionnaires to reduce patient burden and increase relevance: a position statement on a modular approach. Qual Life Res (2024) 33:909–17. doi: 10.1007/s11136-023-03587-8 
+9. McHugh RK, Behar E. Readability of self-report measures of depression and anxiety. J Consult Clin Psychol (2009) 77:1100–12. doi: 
+10.1037/a0017124 10. Nickel J, Shanmugam S, Jona N, Shah K, Gligorovic P. Readability of English-language self-report measures in bipolar disorder. Prim Care Companion CNS Disord (2025) 27:24m03892. 
+11. Nickel J, Shanmugam SK, Khan A, Shah K, Gligorovic P. Readability of self-reported measures in psychosis. Prim Care Companion CNS Disord (2026) 28:25m04077. 
+12. Dang W, Xu Y, Ji J, Wang K, Zhao S, Yu B, et al. Study of the SCL-90 scale and changes in the Chinese norms. Front Psychiatry (2020) 11:524395. doi: 10.3389/fpsyt.2020.524395 
+13. Tang Q, Cheng Z, Yuan A, Deng Y. Application and analysis of SCL-90 in China. Chin J Clin Psychol (1999) 7:16–20. 
+14. Zhong S-L, Wang S-B, Ding K-R, Tan W-Y, Zhou L. Low mental health literacy is associated with depression and anxiety among adults: a population-based survey of 16,715 adults in China. BMC Public Health (2024) 24:2721. doi: 10.1186/s12889-024-20020-y
+15. Spitzer RL, Kroenke K, Williams JBW, Löwe B. A brief measure for assessing generalized anxiety disorder: the GAD-7. Arch Intern Med (2006) 166:1092–7. doi: 10.1001/archinte.166.10.1092 
+16. Kroenke K, Spitzer RL, Williams JBW. The PHQ-9: validity of a brief depression severity measure. J Gen Intern Med (2001) 16:606–13. doi: 10.1046/j.1525-1497.2001.016009606.x 
+17. Kessler RC, Adler L, Ames M, Demler O, Faraone S, Hiripi E, et al. The World Health Organization Adult ADHD Self-Report Scale (ASRS): a short screening scale for use in the general population. Psychol Med (2005) 35:245–56. doi: 10.1017/S0033291704002892 
+18. Buysse DJ, Reynolds CF III, Monk TH, Berman SR, Kupfer DJ. The Pittsburgh Sleep Quality Index: a new instrument for psychiatric practice and research. Psychiatry Res (1989) 28:193–213. doi: 10.1016/0165-1781(89)90047-4 
+19. Liu XC, Tang MQ, Hu L, Wang A, Wu H, Zhao G, et al. Reliability and validity of the Pittsburgh Sleep Quality Index. Chin J Psychiatry (1996) 29:103–7. 
+20. Swanson JM, Kraemer HC, Hinshaw SP, Arnold LE, Conners CK, Abikoff HB, et al. Clinical relevance of the primary findings of the MTA: success rates based on severity of ADHD and ODD symptoms at the end of treatment. J Am Acad Child Adolesc Psychiatry (2001) 40:168–79. doi: 10.1097/00004583-200102000-00011 
+21. Lovibond PF, Lovibond SH. The structure of negative emotional states: comparison of the Depression Anxiety Stress Scales (DASS) with the Beck Depression and Anxiety Inventories. Behav Res Ther (1995) 33:335–43. doi: 10.1016/0005-7967(94)00075-U 
+22. Chan RCK, Xu T, Huang J, Wang Y, Zhao Q, Shum DHK, O'Gorman J, Potangaroa R. Extending the utility of the Depression Anxiety Stress scale by examining its psychometric properties in Chinese settings. Psychiatry Res (2012) 200:879–83. doi: 10.1016/j.psychres.2012.06.041 
+23. Jin H, Wu W-Y, Zhang M-Y. Preliminary analysis of SCL-90 evaluation results in Chinese normal adults. Chin J Nerv Ment Dis (1986) 12:260–3. 
+24. Qian Y, Du Q-X, Qu S, Wang Y-F. Reliability and validity of the Chinese version of Weiss Functional Impairment Rating Scale–Parent Form for school-age children. Chin Ment Health J (2011) 25:767–71. 
+25. Sun J. Jieba: Chinese text segmentation (2012). Available online at: https://github.com/fxsjy/jieba (Accessed May 31, 2026). 
+26. Sun HY. Zhongwen yidongxing gongshi [A Chinese readability formula] [master’s thesis]. Beijing: Beijing Normal University (1992). 
+27. Reimers N, Gurevych I. Sentence-BERT: sentence embeddings using Siamese BERT-networks. In: Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing (EMNLP). Hong Kong: Association for Computational Linguistics (2019). p. 3982–92. doi: 10.18653/v1/D19-1410 
+28. McInnes L, Healy J, Melville J. UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction. arXiv [Preprint] (2018). arXiv:1802.03426. doi: 10.48550/arXiv.1802.03426 
+29. McInnes L, Healy J, Saul N, Großberger L. UMAP: Uniform Manifold Approximation and Projection. J Open Source Softw (2018) 3:861. doi: 10.21105/joss.00861 
+30. Tomczak M, Tomczak E. The need to report effect size estimates revisited: an overview of some recommended measures of effect size. Trends Sport Sci (2014) 1:19–25. 
+31. Dunn OJ. Multiple comparisons using rank sums. Technometrics (1964) 6:241–52. doi: 10.1080/00401706.1964.10490181 
+32. Holm S. A simple sequentially rejective multiple test procedure. Scand J Stat (1979) 6:65–70. 
+33. Xu X, Li J. Concreteness/abstractness ratings for two-character Chinese words in MELD-SCH. PLOS ONE (2020) 15:e0232133. doi: 10.1371/journal.pone.0232133 
+34. Brysbaert M, Pinheiro-Chagas P, Henderson L. Estimating concreteness, valence, and arousal of multiword expressions using GPT-4. Behav Res Methods (2024) 56:8333– 47. doi: 10.3758/s13428-024-02515-z 
+35. Trott S. Can large language models help augment English psycholinguistic datasets? Behav Res Methods (2024) 56:6082–100. doi: 10.3758/s13428-024-02337-z 
+36. DeepSeek-AI. DeepSeek-V3 Technical Report. arXiv [Preprint] (2024). arXiv:2412.19437. doi: 10.48550/arXiv.2412.19437 
+37. Sweller J. Cognitive load during problem solving: effects on learning. Cogn Sci (1988) 12:257–85. doi: 10.1207/s15516709cog1202_4 
+38. Bai J, Bai S, Chu Y, Cui Z, Dang K, Deng X, et al. Qwen technical report. arXiv [Preprint] (2023). arXiv:2309.16609. doi: 10.48550/arXiv.2309.16609
 
 **Figure 1.TIFF**
 
@@ -237,3 +272,52 @@ The UMAP projection was re-run under four random seeds (42, 7, 123, 2024) with t
 Four approaches to sentence-level abstraction were piloted. Their outcomes are reported transparently to justify the final method choice. Approach 1 (BERT semantic distance) failed because PSQI fill-in items (e.g., “通常几点起床”) were placed farthest from a behavioural-item centroid and thus ranked most abstract — a directional reversal of clinical face validity.
 
 Approach 2 (MELD-SCH lexical averaging) was directionally valid but compressed to the range [0.26, 0.76] with SD = 0.096. It captured word-level concreteness but missed sentence-level abstraction; the correlation with the eventual sentence-level method was only r = 0.28. This finding — that word-level and sentence-level abstraction measure distinct constructs in clinical psychometric items — is itself a methodological contribution discussed below. Approach 3 (LLM probability-weighted prompting) failed because DeepSeek-V3 produced templated probability distributions (e.g., a recurring [5, 15, 30, 35, 15] base rate independent of item content), and PSQI fill-in items were again wrongly assigned high abstractness. The model did not, on this prompt formulation, perform genuine probability estimation. Approach 4 (DeepSeek-V3 anchored single-point) succeeded. Six face-valid anchor examples spanning the 1–5 scale were provided in the prompt before each rating request. Sanity checks were unambiguous: PSQI fill-in items (几点起床) scored 1.0, somatic symptoms (头痛, 胸痛) scored 1.0, observable behaviours (经常在会议中离开座位) scored 2.0, and high-abstraction items (想结束自己的生命, 对未来看不到希望) scored 5.0. The distribution spanned the full range (integer counts: 1pt = 19, 2pt = 17, 3pt = 85, 4pt = 110, 5pt = 29), no longer collapsed at the top of the scale. Validation against Approach 4-without-anchors. On 100 overlapping items, Pearson r = 0.611 (p = 1.5 × 10⁻¹¹), Spearman ρ = 0.548. The anchored variant preserved directional ordering (significant positive correlation) while improving distributional spread (SD 0.200 → 0.237). The anchored DeepSeek-V3 method was therefore adopted as the primary abstraction measure.
+
+---
+
+## Reference citation map (editorial aid — remove before submission)
+
+> Auto-generated from inline citations in the body of this markdown.
+> [1]–[37] are cited; **[38] (Qwen technical report) is NOT cited in the body** — add the citation at the
+> first Qwen-Plus mention (Section 2.7, cross-model validation) or remove the entry from the reference list.
+
+| Ref | Cited in section(s) |
+|---|---|
+| 1 | 1 Introduction; 4.2 Per-item cognitive density: why a short instrument can be the most demanding |
+| 2 | 1 Introduction; 4.2 Per-item cognitive density: why a short instrument can be the most demanding |
+| 3 | 1 Introduction |
+| 4 | 1 Introduction; 4.3 Cross-instrument semantic redundancy |
+| 5 | 1 Introduction; 4.3 Cross-instrument semantic redundancy |
+| 6 | 1 Introduction |
+| 7 | 1 Introduction; 3.2 Phase 2 — Surface text metrics; 3.3 Phase 3 — Chinese readability; 4.3 Cross-instrument semantic redundancy |
+| 8 | 1 Introduction; 4.3 Cross-instrument semantic redundancy |
+| 9 | 1 Introduction; 4.2 Per-item cognitive density: why a short instrument can be the most demanding |
+| 10 | 1 Introduction; 4.2 Per-item cognitive density: why a short instrument can be the most demanding |
+| 11 | 1 Introduction; 4.2 Per-item cognitive density: why a short instrument can be the most demanding |
+| 12 | 1 Introduction |
+| 13 | 1 Introduction |
+| 14 | 1 Introduction; 4.4 Implications for clinical practice in Chinese mental health services |
+| 15 | 2.1 Instruments and item extraction |
+| 16 | 2.1 Instruments and item extraction |
+| 17 | 2.1 Instruments and item extraction |
+| 18 | 2.1 Instruments and item extraction |
+| 19 | 2.1 Instruments and item extraction |
+| 20 | 2.1 Instruments and item extraction |
+| 21 | 2.1 Instruments and item extraction |
+| 22 | 2.1 Instruments and item extraction |
+| 23 | 2.1 Instruments and item extraction |
+| 24 | 2.1 Instruments and item extraction |
+| 25 | 2.3 Phase 2 — Surface text metrics |
+| 26 | 2.4 Phase 3 — Chinese readability analysis |
+| 27 | 2.5 Phase 4 — BERT embedding extraction |
+| 28 | 2.6 Phase 5 — Dimensionality reduction and clustering |
+| 29 | 2.6 Phase 5 — Dimensionality reduction and clustering |
+| 30 | 2.8 Statistical analysis |
+| 31 | 2.8 Statistical analysis |
+| 32 | 2.8 Statistical analysis |
+| 33 | 2.7 Phase 6 — Cognitive Accessibility Burden Index; 4.5 Methodological contributions; 4.7 Limitations |
+| 34 | 2.7 Phase 6 — Cognitive Accessibility Burden Index; 4.5 Methodological contributions |
+| 35 | 2.7 Phase 6 — Cognitive Accessibility Burden Index; 4.5 Methodological contributions |
+| 36 | 2.9 Reproducibility; 4.5 Methodological contributions |
+| 37 | 2.7 Phase 6 — Cognitive Accessibility Burden Index |
+| 38 | **not cited** |
