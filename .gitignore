@@ -18,6 +18,11 @@
 **/items_master*
 **/*text_cn*
 
+# Manuscript working copies (illustrative scale item text — NOT distributed)
+manuscript.md
+response_letter.md
+1896440_Manuscript.PDF
+
 # API keys / secrets / caches
 .env
 *.key
